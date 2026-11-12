@@ -7,19 +7,19 @@
 
 class Game {
 public:
-	Game(std::string name, std::string releaseDate, std::string genre, float rating);
+	Game(std::string name, std::string releaseDate, std::string genre, double rating);
 	std::string getName() const;
 	std::string getReleaseDate() const;
 	std::string getGenre() const;
-	float getRating() const;
+	double getRating() const;
 	void updateName(std::string newName);
 	void updateReleaseDate(std::string newDate);
 	void updateGenre(std::string newGenre);
-	void updateRating(float newRating);
+	void updateRating(double newRating);
 
 private:
 	std::string name;
 	std::string releaseDate;
 	std::string genre;
-	float rating;
+	double rating;
 };

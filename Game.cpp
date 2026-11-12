@@ -1,6 +1,6 @@
 #include "Game.h"
 
-Game::Game(std::string name, std::string releaseDate, std::string genre, float rating) :
+Game::Game(std::string name, std::string releaseDate, std::string genre, double rating) :
 	name(name), releaseDate(releaseDate), genre(genre), rating(rating) {}
 
 std::string Game::getName() const {
@@ -15,7 +15,7 @@ std::string Game::getGenre() const {
 	return genre;
 }
 
-float Game::getRating() const {
+double Game::getRating() const {
 	return rating;
 }
 
@@ -31,6 +31,6 @@ void Game::updateGenre(std::string newGenre) {
 	genre = newGenre;
 }
 
-void Game::updateRating(float newRating) {
+void Game::updateRating(double newRating) {
 	rating = newRating;
 }
