@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="GameCollectionTracker.vcxproj" />
+  <Project Path="GameCollectionTracker.vcxproj" Id="73a7bd05-a66e-4ec2-bc54-3c5bb8364674" />
 </Solution>
