@@ -1,31 +1,17 @@
-// GameCollectionTracker.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
 #include <string>
 #include "Game.h"
+#include "GameCollection.h"
 
-// Temp helper function to print game details
-void printGame(Game game) {
-    std::cout << "==========================================\n";
-    std::cout << "Name: " << game.getName() << std::endl;
-    std::cout << "Release Date: " << game.getReleaseDate() << std::endl;
-    std::cout << "Genre: " << game.getGenre() << std::endl;
-    std::cout << "Rating: " << game.getRating() << std::endl;
-    std::cout << "==========================================\n";
-}   
+int main() {
+	GameCollection collection;
 
-int main()
-{
-    std::cout << "Testing Game class\n";
-    Game game1("Overwatch");
-    std::cout << "\nGame class created\n";
-    printGame(game1);
-    
-    game1.updateReleaseDate("03/11/2015");
-    printGame(game1);
-    game1.updateGenre("Shooter");
-    printGame(game1);
-    game1.updateRating(9.8);
-    printGame(game1);
+	collection.printGames();
+
+	collection.addGame("Overwatch");
+	collection.addGame("Minecraft", "03/10/2012", "Adventure", 9.9);
+
+	collection.printGames();
+
+	return 0;
 }
