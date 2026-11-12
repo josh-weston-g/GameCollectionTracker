@@ -3,10 +3,11 @@
 
 // Main Game class header file
 // This outlines the shape of the Game class
+// This represents what a standard game object looks like
 
 class Game {
 public:
-	Game(std::string name, std::string releaseDate = "", std::string genre = "", float rating = -1.0);
+	Game(std::string name, std::string releaseDate, std::string genre, float rating);
 	std::string getName() const;
 	std::string getReleaseDate() const;
 	std::string getGenre() const;
