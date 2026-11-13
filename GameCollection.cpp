@@ -27,26 +27,18 @@ bool GameCollection::loadCollection(std::string filepath)
 		return false;
 	}
 
-	// Store each game entry line as a single string in a vector
-	std::vector<std::string> gameRows;
-
-	// Read an entire row and store it in the gameRows vector
-	// =============== this could be optimised by having file reader parse each line as it reads ===============================
+	// Read each row and construct a Game object from the row data
 	std::string line;
-	while (std::getline(gameFile, line)) {
-		gameRows.push_back(line);
-	}
-
-	// Loop through each row in the gameRows vector, extract each word and then create a Game object resuing addGame() method
-	for (size_t i = 0; i < gameRows.size(); i++) {
+	while (std::getline(gameFile, line)) { // Read one line from the CSV
 		std::string name, releaseDate, genre, ratingStr;
 
 		// Populate all 4 game fields
-		std::stringstream s(gameRows[i]);
-		std::getline(s, name, ',');        // name
-		std::getline(s, releaseDate, ','); // releaseDate
-		std::getline(s, genre, ',');       // genre
-		std::getline(s, ratingStr, ',');      // rating
+		// Read the line until we encounter a comma, which separates fields
+		std::stringstream s(line);
+		std::getline(s, name, ',');         // name
+		std::getline(s, releaseDate, ',');  // releaseDate
+		std::getline(s, genre, ',');        // genre
+		std::getline(s, ratingStr, ',');    // rating
 
 		// Turn rating back in to a double
 		double rating = std::stod(ratingStr);

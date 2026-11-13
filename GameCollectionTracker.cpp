@@ -5,14 +5,14 @@
 
 int main() 
 {
-	// Initial setup
+	// Initial setup - create GameCollection object and attempt to load existing collection
 	GameCollection collection;
-	collection.loadCollection("C:/Users/Josh/Documents/code/GameCollectionTracker/data/games.csv");
+
+	if (!collection.loadCollection("C:/Users/Josh/Documents/code/GameCollectionTracker/data/games.csv")) {
+		std::cout << "Unable to load game collection. Please restart and try again.";
+	}
 
 	collection.printGames();
-
-	collection.searchGame("Overwatch");
-	collection.searchGame("Minecraft");
 
 	return 0;
 }
