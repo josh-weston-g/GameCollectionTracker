@@ -23,6 +23,38 @@ void GameCollection::addGame(std::string name, std::string releaseDate, std::str
 	gameList.emplace_back(name, releaseDate, genre, rating);
 }
 
+void GameCollection::searchGame(std::string name)
+{
+	bool found = false;
+	for (size_t i = 0; i < gameList.size(); i++) {
+		// If the game is found, print the game and its details
+		if (gameList[i].getName() == name) {
+			found = true;
+			std::cout << "\n=====================================\n";
+			std::cout
+				<< "Name: " << gameList[i].getName() << std::endl
+				<< "Release Date: " << gameList[i].getReleaseDate() << std::endl
+				<< "Genre: " << gameList[i].getGenre() << std::endl;
+
+			// Check if the game has been rated before printing the rating
+			if (gameList[i].getRating() == -1) {
+				std::cout << "Rating: Not yet rated\n";
+			}
+			else {
+				std::cout << "Rating: " << gameList[i].getRating() << std::endl;
+			}
+			std::cout << "=====================================\n";
+		}
+	}
+	
+	// Let the user know if no games were found matching the search input
+	if (!found) {
+		std::cout << "\n=================================================\n";
+		std::cout << "No games were found matching your search input\n";
+		std::cout << "=================================================\n";
+	}
+}
+
 bool GameCollection::updateGame(std::string name, GameField field, std::string newValue)
 {
 	int index = findGameIndex(name);
