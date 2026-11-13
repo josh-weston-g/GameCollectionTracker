@@ -3,12 +3,18 @@
 #include <iostream>
 #include <fstream>
 #include <sstream>
+#include <filesystem>
 
 bool GameCollection::loadCollection(std::string filepath)
 {
 	// TODO:
-	// - Handle missing file
 	// - Optomise how we create the game objects
+
+	// Check that the game collection CSV file exists
+	// If it does NOT exist, we return true and printGames() will inform us that the collection is empty
+	if (!std::filesystem::exists(filepath)) {
+		return true;
+	}
 
 	// File pointer
 	std::fstream gameFile;
