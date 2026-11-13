@@ -2,7 +2,7 @@
 #include "Game.h"
 #include <iostream>
 
-void GameCollection::printGames() const 
+void GameCollection::printGames() const
 {
 	std::cout << "=====================================\n";
 	if (gameList.size() == 0) {
@@ -105,15 +105,25 @@ bool GameCollection::updateGame(std::string name, GameField field, double newVal
 	return false;
 }
 
+// Returns true if the game to remove is found, returns false if it is not found
+bool GameCollection::removeGame(std::string name)
+{
+	int index = findGameIndex(name);
+	if (index == -1) {
+		return false;
+	}
+
+	gameList.erase(gameList.begin() + index);
+	return true;
+}
+
 // Return the index of a game, searched via name. If the game can't be found, return -1.
 int GameCollection::findGameIndex(std::string name) const 
 {
 	for (size_t i = 0; i < gameList.size(); i++) {
 		if (gameList[i].getName() == name) {
-			return i;
+			return static_cast<int>(i);
 		}
 	}
 	return -1;
 }
-
-
