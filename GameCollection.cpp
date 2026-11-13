@@ -1,6 +1,50 @@
 #include "GameCollection.h"
 #include "Game.h"
 #include <iostream>
+#include <fstream>
+#include <sstream>
+
+bool GameCollection::loadCollection(std::string filepath)
+{
+	// File pointer
+	std::fstream gameFile;
+
+	// ALL TEMP FOR TESTING ==================================================
+	// Open existing csv file
+	gameFile.open(filepath, std::ios::in);
+
+	// Store each game entry line as a single string in a vector
+	std::vector<std::string> gameRows;
+
+	// Read an entire row and store it in the gameRows vector
+	// =============== this could be optimised by having file reader parse each line as it reads ===============================
+	std::string line;
+	while (std::getline(gameFile, line)) {
+		gameRows.push_back(line);
+	}
+
+	// Loop through each row in the gameRows vector, extract each word and then create a Game object resuing addGame() method
+	for (size_t i = 0; i < gameRows.size(); i++) {
+		std::string name, releaseDate, genre, ratingStr;
+
+		// Populate all 4 game fields
+		std::stringstream s(gameRows[i]);
+		std::getline(s, name, ',');        // name
+		std::getline(s, releaseDate, ','); // releaseDate
+		std::getline(s, genre, ',');       // genre
+		std::getline(s, ratingStr, ',');      // rating
+
+		// Turn rating back in to a double
+		double rating = std::stod(ratingStr);
+
+		// Create new game object
+		addGame(name, releaseDate, genre, rating);
+	}
+
+	// Close the file
+	gameFile.close();
+	return true;
+}
 
 void GameCollection::printGames() const
 {
