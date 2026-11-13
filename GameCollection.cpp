@@ -13,13 +13,13 @@ bool GameCollection::loadCollection(std::string filepath)
 	// File pointer
 	std::fstream gameFile;
 
-	// If the file failed open return false
+	// Open existing csv file
+	gameFile.open(filepath, std::ios::in);
+
+	// If the file failed open return false 
 	if (!gameFile.is_open()) {
 		return false;
 	}
-
-	// Open existing csv file
-	gameFile.open(filepath, std::ios::in);
 
 	// Store each game entry line as a single string in a vector
 	std::vector<std::string> gameRows;
