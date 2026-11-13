@@ -6,10 +6,18 @@
 
 bool GameCollection::loadCollection(std::string filepath)
 {
+	// TODO:
+	// - Handle missing file
+	// - Optomise how we create the game objects
+
 	// File pointer
 	std::fstream gameFile;
 
-	// ALL TEMP FOR TESTING ==================================================
+	// If the file failed open return false
+	if (!gameFile.is_open()) {
+		return false;
+	}
+
 	// Open existing csv file
 	gameFile.open(filepath, std::ios::in);
 
