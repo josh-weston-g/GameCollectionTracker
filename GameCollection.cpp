@@ -5,11 +5,11 @@
 #include <sstream>
 #include <filesystem>
 
+// TODO:
+// Change fstream to input and output specific operators
+
 bool GameCollection::loadCollection(std::string filepath)
 {
-	// TODO:
-	// - Optomise how we create the game objects
-
 	// Check that the game collection CSV file exists
 	// If it does NOT exist, we return true and printGames() will inform us that the collection is empty
 	if (!std::filesystem::exists(filepath)) {
@@ -19,7 +19,7 @@ bool GameCollection::loadCollection(std::string filepath)
 	// File pointer
 	std::fstream gameFile;
 
-	// Open existing csv file
+	// Open existing csv file for reading
 	gameFile.open(filepath, std::ios::in);
 
 	// If the file failed open return false 
@@ -164,6 +164,32 @@ bool GameCollection::removeGame(std::string name)
 	}
 
 	gameList.erase(gameList.begin() + index);
+	return true;
+}
+
+// Save the current game collection to the CSV file. Returns true if the operation succeeds, false if not
+// We re-write the entire CSV file every time we save. It is built from the current GameCollection gameList in memory
+bool GameCollection::saveCollection(std::string filepath)
+{
+	// File pointer
+	std::fstream gameFile;
+
+	// Open the CSV file if it exists, or creates a new one if not
+	gameFile.open(filepath, std::ios::out | std::ios::trunc);
+
+	// Return false if the file failed to open
+	if (!gameFile.is_open()) {
+		return false;
+	}
+
+	// Insert the game data into the file
+	for (size_t i = 0; i < gameList.size(); i++) {
+		Game currentGame = gameList[i];
+
+		gameFile << currentGame.getName() << "," << currentGame.getReleaseDate() << "," << currentGame.getGenre() << "," << currentGame.getRating() << "\n";
+	}
+
+	gameFile.close();
 	return true;
 }
 
