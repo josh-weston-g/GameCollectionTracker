@@ -184,7 +184,7 @@ bool GameCollection::saveCollection(std::string filepath)
 
 	// Insert the game data into the file
 	for (size_t i = 0; i < gameList.size(); i++) {
-		Game currentGame = gameList[i];
+		const Game& currentGame = gameList[i];
 
 		gameFile << currentGame.getName() << "," << currentGame.getReleaseDate() << "," << currentGame.getGenre() << "," << currentGame.getRating() << "\n";
 	}
