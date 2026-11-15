@@ -1,29 +1,61 @@
 #include <iostream>
 #include <string>
+#include <cstdlib>
 #include "Game.h"
 #include "GameCollection.h"
+#include "CommandHandlers.h"
 
-// PC Filepath - C:/Users/Josh/Documents/code/GameCollectionTracker/data/games.csv
-// Laptop Filepath - C:/Users/joshw/source/repos/josh-weston-g/GameCollectionTracker/data/games.csv
+const std::string PC = "C:/Users/Josh/Documents/code/GameCollectionTracker/data/games.csv";
+const std::string LAPTOP = "C:/Users/joshw/source/repos/josh-weston-g/GameCollectionTracker/data/games.csv";
+
+// Function to show the standard interface the user interacts with
+// This will show the user the current list of games, and show them the standard list of command options
+// This function only prints to the user, user interaction is not done through this function
+void printInterface(GameCollection& collection) {
+	// Clear the console each time
+	std::system("cls");
+	
+	// Print the game collection
+	collection.printGames();
+
+	// Print the command options.
+	std::cout << "\nPlease type in an option or number from the list below:\n"
+			  << "1. Add a game (add)\n"
+			  << "2. Search for a game (search)\n"
+			  << "3. Update the information for a game (update)\n"
+			  << "4. Remove a game (remove)\n"
+			  << "5. Save the current collection (save) - collection will be saved automatically on exit\n"
+			  << "6. Quit the application (quit)\n";
+}
 
 int main() 
 {
-	// Initial setup - create GameCollection object and attempt to load existing collection
+	// Initialise GameCollection and attempt to load existing records - exit application if failed to load game collection.
+	// A missing collection does not count as a failure
 	GameCollection collection;
-
-	if (!collection.loadCollection("C:/Users/joshw/source/repos/josh-weston-g/GameCollectionTracker/data/games.csv")) {
-		std::cout << "Unable to load game collection. Please restart and try again.\n";
+	if (!collection.loadCollection(LAPTOP)) {
+		std::cout << "Unable to load existing game collection. Please try again";
+		return 1;
 	}
 
-	collection.printGames();
+	// MAIN APP LOOP
+	std::string command;
+	
+	while (command != "quit" && command != "6") {
+		printInterface(collection);
 
-	collection.searchGame("Overwatch");
-	collection.searchGame("GTA 6");
+		std::cout << "Option: ";
+		std::getline(std::cin, command);
 
-	// Save game collection at end
-	if (!collection.saveCollection("C:/Users/joshw/source/repos/josh-weston-g/GameCollectionTracker/data/games.csv")) {
-		std::cout << "Unable to save game collection.\n";
+		// Check what command the user entered and then get the necessary information
+		// Each commands' logic lives inside `CommandHandlers.cpp`
+		if (command == "add" || command == "1") {
+			handleAdd(collection);
+		}
 	}
+
+	// Save the collection on application exit
+	collection.saveCollection(LAPTOP);
 
 	return 0;
 }
