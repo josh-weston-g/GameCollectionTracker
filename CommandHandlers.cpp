@@ -115,6 +115,47 @@ void handleSearch(GameCollection& collection)
 	std::cin.get();
 }
 
+void handleUpdate(GameCollection& collection)
+{
+	// Game name search needs to happen here, not in the function like it currently does ===================================================================================
+	std::cout << "\nYou have chosen search. Please enter the name of the game you would like to update.\n";
+
+	// Get game name - make sure it is not blank. Continue to ask the user if it is
+	bool blank = false;
+	std::string name;
+	// Checks that game name is not made up on entirely whitespaces i.e. contains actual characters
+	while (name.find_first_not_of(" \t\n\r") == std::string::npos) {
+		if (blank) {
+			std::cout << "Game name cannot be blank\n";
+		}
+
+		std::cout << "Game name: ";
+		std::getline(std::cin, name);
+		blank = true;
+	}
+
+	std::system("cls");
+	std::cout << "Updating \"" << name << "\". Please select the field you would like to update\n";
+	std::cout << "1. Release Date (date)\n"
+			  << "2. Genre (genre)\n"
+			  << "3. Rating (rating)\n";
+
+	std::string command;
+	bool validCommand = false;
+	// Use a while loop to keep asking the user for a command until they enter a valid one
+	while (!validCommand) {
+		std::cout << "Option: ";
+		std::getline(std::cin, command);
+
+		if (command == "date" || command == "1" || command == "genre" || command == "2" || command == "rating" || command == "3") {
+			validCommand = true;
+		}
+		else {
+			std::cout << "Invalid option. Please enter one of the three options.\n";
+		}
+	}
+}
+
 void handleRemove(GameCollection& collection)
 {
 	std::cout << "\nYou have chosen remove. Please enter the name of the game you would like to remove.\n";

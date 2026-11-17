@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <cstdlib>
+#include <Windows.h>
 #include "Game.h"
 #include "GameCollection.h"
 #include "CommandHandlers.h"
@@ -55,11 +56,21 @@ int main()
 		else if (command == "search" || command == "2") {
 			handleSearch(collection);
 		}
+		else if (command == "update" || command == "3") {
+			handleUpdate(collection);
+		}
 		else if (command == "remove" || command == "4") {
 			handleRemove(collection);
 		}
 		else if (command == "save" || command == "5") {
 			handleSave(collection, LAPTOP);
+		}
+		else if (command == "quit" || command == "6") {
+			continue;
+		}
+		else {
+			std::cout << "Unknown command. Please enter one of the six listed commands.";
+			Sleep(3000);
 		}
 	}
 
