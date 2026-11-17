@@ -1,6 +1,8 @@
 #include <iostream>
 #include <string>
 #include <stdexcept>
+#include <Windows.h>
+#include <cstdlib>
 #include "CommandHandlers.h"
 
 void handleAdd(GameCollection& collection)
@@ -85,4 +87,71 @@ void handleAdd(GameCollection& collection)
 
 	// Add the validated game information to the collection
 	collection.addGame(name, releaseDate, genre, rating);
+}
+
+void handleSearch(GameCollection& collection)
+{
+	std::cout << "\nYou have chosen search. Please enter the name of the game you would like to search for.\n";
+
+	// Get game name - make sure it is not blank. Continue to ask the user if it is
+	bool blank = false;
+	std::string name;
+	// Checks that game name is not made up on entirely whitespaces i.e. contains actual characters
+	while (name.find_first_not_of(" \t\n\r") == std::string::npos) {
+		if (blank) {
+			std::cout << "Game name cannot be blank\n";
+		}
+
+		std::cout << "Game name: ";
+		std::getline(std::cin, name);
+		blank = true;
+	}
+
+	// Clear the screen and display the searched game
+	// User will then press enter to leave the search result display
+	std::system("cls");
+	collection.searchGame(name);
+	std::cout << "\nPress enter to return to main screen";
+	std::cin.get();
+}
+
+void handleRemove(GameCollection& collection)
+{
+	std::cout << "\nYou have chosen remove. Please enter the name of the game you would like to remove.\n";
+
+	// Get game name - make sure it is not blank. Continue to ask the user if it is
+	bool blank = false;
+	std::string name;
+	// Checks that game name is not made up on entirely whitespaces i.e. contains actual characters
+	while (name.find_first_not_of(" \t\n\r") == std::string::npos) {
+		if (blank) {
+			std::cout << "Game name cannot be blank\n";
+		}
+
+		std::cout << "Game name: ";
+		std::getline(std::cin, name);
+		blank = true;
+	}
+
+	if (collection.removeGame(name)) {
+		std::cout << "Successfully removed \"" << name << "\" from the collection\n";
+	}
+	else {
+		std::cout << "Unable to find \"" << name << "\" in the collection. Please try again\n";
+	}
+	// Add a sleep so the user can read the remove operation result
+	Sleep(3000);
+}
+
+void handleSave(GameCollection& collection, std::string filepath) 
+{
+	std::cout << "\nSaving game collection...\n";
+	if (collection.saveCollection(filepath)) {
+		std::cout << "Game collection saved successfully";
+	}
+	else {
+		std::cout << "Failed to save game collection. Please try again\a";
+	}
+	// Add a sleep so the user can read the save operation output
+	Sleep(3000);
 }

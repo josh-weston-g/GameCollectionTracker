@@ -11,7 +11,7 @@ const std::string LAPTOP = "C:/Users/joshw/source/repos/josh-weston-g/GameCollec
 // Function to show the standard interface the user interacts with
 // This will show the user the current list of games, and show them the standard list of command options
 // This function only prints to the user, user interaction is not done through this function
-void printInterface(GameCollection& collection) {
+static void printInterface(GameCollection& collection) {
 	// Clear the console each time
 	std::system("cls");
 	
@@ -51,6 +51,15 @@ int main()
 		// Each commands' logic lives inside `CommandHandlers.cpp`
 		if (command == "add" || command == "1") {
 			handleAdd(collection);
+		}
+		else if (command == "search" || command == "2") {
+			handleSearch(collection);
+		}
+		else if (command == "remove" || command == "4") {
+			handleRemove(collection);
+		}
+		else if (command == "save" || command == "5") {
+			handleSave(collection, LAPTOP);
 		}
 	}
 
