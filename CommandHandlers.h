@@ -2,7 +2,7 @@
 
 #include "GameCollection.h"
 
-// Handle adding a new game. The game collection is passed by refernce so the function can interact with the actual running instance
+// Handle all user interaction. The GameCollection is passed by reference so we can manipulate the original object
 void handleAdd(GameCollection& collection);
 void handleSearch(GameCollection& collection);
 void handleUpdate(GameCollection& collection);

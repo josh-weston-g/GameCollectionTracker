@@ -5,13 +5,11 @@
 #include <cstdlib>
 #include "CommandHandlers.h"
 
-void handleAdd(GameCollection& collection)
-{
-	std::string name, releaseDate, genre;
-	double rating = -1;
-
-	std::cout << "\nYou have chosen add. Please enter the new game information.\n";
-
+// Helper function to get the game name from the user
+// Stops user from entering a name that is only white space
+static std::string getNameFromUser()
+{	
+	std::string name;
 	// Get game name - make sure it is not blank. Continue to ask the user if it is
 	bool blank = false;
 	// Checks that game name is not made up on entirely whitespaces i.e. contains actual characters
@@ -24,6 +22,19 @@ void handleAdd(GameCollection& collection)
 		std::getline(std::cin, name);
 		blank = true;
 	}
+
+	return name;
+}
+
+void handleAdd(GameCollection& collection)
+{
+	std::string name, releaseDate, genre;
+	double rating = -1;
+
+	std::cout << "\nYou have chosen add. Please enter the new game information.\n";
+
+	// Get the game name from the user
+	name = getNameFromUser();
 
 	// Get release date. This can be blank
 	std::cout << "Release date - dd/mm/yy (press enter to leave blank): ";
@@ -93,19 +104,8 @@ void handleSearch(GameCollection& collection)
 {
 	std::cout << "\nYou have chosen search. Please enter the name of the game you would like to search for.\n";
 
-	// Get game name - make sure it is not blank. Continue to ask the user if it is
-	bool blank = false;
-	std::string name;
-	// Checks that game name is not made up on entirely whitespaces i.e. contains actual characters
-	while (name.find_first_not_of(" \t\n\r") == std::string::npos) {
-		if (blank) {
-			std::cout << "Game name cannot be blank\n";
-		}
-
-		std::cout << "Game name: ";
-		std::getline(std::cin, name);
-		blank = true;
-	}
+	// Get the game name from the user
+	std::string name = getNameFromUser();
 
 	// Clear the screen and display the searched game
 	// User will then press enter to leave the search result display
@@ -120,19 +120,8 @@ void handleUpdate(GameCollection& collection)
 	// Game name search needs to happen here, not in the function like it currently does ===================================================================================
 	std::cout << "\nYou have chosen search. Please enter the name of the game you would like to update.\n";
 
-	// Get game name - make sure it is not blank. Continue to ask the user if it is
-	bool blank = false;
-	std::string name;
-	// Checks that game name is not made up on entirely whitespaces i.e. contains actual characters
-	while (name.find_first_not_of(" \t\n\r") == std::string::npos) {
-		if (blank) {
-			std::cout << "Game name cannot be blank\n";
-		}
-
-		std::cout << "Game name: ";
-		std::getline(std::cin, name);
-		blank = true;
-	}
+	// Get the game name from the user
+	std::string name = getNameFromUser();
 
 	std::system("cls");
 	std::cout << "Updating \"" << name << "\". Please select the field you would like to update\n";
@@ -160,19 +149,8 @@ void handleRemove(GameCollection& collection)
 {
 	std::cout << "\nYou have chosen remove. Please enter the name of the game you would like to remove.\n";
 
-	// Get game name - make sure it is not blank. Continue to ask the user if it is
-	bool blank = false;
-	std::string name;
-	// Checks that game name is not made up on entirely whitespaces i.e. contains actual characters
-	while (name.find_first_not_of(" \t\n\r") == std::string::npos) {
-		if (blank) {
-			std::cout << "Game name cannot be blank\n";
-		}
-
-		std::cout << "Game name: ";
-		std::getline(std::cin, name);
-		blank = true;
-	}
+	// Get the game name from the user
+	std::string name = getNameFromUser();
 
 	if (collection.removeGame(name)) {
 		std::cout << "Successfully removed \"" << name << "\" from the collection\n";
