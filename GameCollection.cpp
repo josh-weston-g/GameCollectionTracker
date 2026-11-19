@@ -5,9 +5,6 @@
 #include <sstream>
 #include <filesystem>
 
-// TODO:
-// Change fstream to input and output specific operators
-
 bool GameCollection::loadCollection(std::string filepath)
 {
 	// Check that the game collection CSV file exists
@@ -190,6 +187,16 @@ bool GameCollection::saveCollection(std::string filepath)
 	}
 
 	gameFile.close();
+	return true;
+}
+
+// Public method to check if a game exists inside the collection. Returns true if it does and false if it doesn't
+bool GameCollection::containsGame(std::string& name) const
+{
+	if (findGameIndex(name) == -1) {
+		return false;
+	}
+
 	return true;
 }
 

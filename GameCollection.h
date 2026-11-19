@@ -29,6 +29,7 @@ public:
 	bool updateGame(std::string name, GameField field, double newValue);  // overload these functions so we can either enter a string or float depending on what we update
 	bool removeGame(std::string name);
 	bool saveCollection(std::string filepath);
+	bool containsGame(std::string& name) const;
 
 private:
 	std::vector<Game> gameList;

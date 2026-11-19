@@ -34,7 +34,7 @@ int main()
 	// Initialise GameCollection and attempt to load existing records - exit application if failed to load game collection.
 	// A missing collection does not count as a failure
 	GameCollection collection;
-	if (!collection.loadCollection(LAPTOP)) {
+	if (!collection.loadCollection(PC)) {
 		std::cout << "Unable to load existing game collection. Please try again";
 		return 1;
 	}
@@ -75,7 +75,7 @@ int main()
 	}
 
 	// Save the collection on application exit
-	collection.saveCollection(LAPTOP);
+	collection.saveCollection(PC);
 
 	return 0;
 }

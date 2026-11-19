@@ -3,6 +3,7 @@
 #include <stdexcept>
 #include <Windows.h>
 #include <cstdlib>
+#include <cctype>
 #include "CommandHandlers.h"
 
 // Helper function to get the game name from the user
@@ -26,28 +27,15 @@ static std::string getNameFromUser()
 	return name;
 }
 
-void handleAdd(GameCollection& collection)
+// Helper function to get the rating from the user
+// Checks that a valid double was entered and in the range 0.0 - 10.0
+static double getRatingFromUser()
 {
-	std::string name, releaseDate, genre;
-	double rating = -1;
-
-	std::cout << "\nYou have chosen add. Please enter the new game information.\n";
-
-	// Get the game name from the user
-	name = getNameFromUser();
-
-	// Get release date. This can be blank
-	std::cout << "Release date - dd/mm/yy (press enter to leave blank): ";
-	std::getline(std::cin, releaseDate);
-
-	// Get genre. This can be blank
-	std::cout << "Genre (press enter to leave blank): ";
-	std::getline(std::cin, genre);
-
 	// Get rating. This can be blank, but if so, rating must remain -1
 	// We also must check that the rating entered is a number between 0.0 and 10.0
 	// User enters a rating and we store it as a string. We attempt to convert it to a double. If this fails then it was an ivalid input
 	// It this succeeds, then we check the range of the input
+	double rating = -1.0;
 	bool isValid = false;
 	bool isValidNote = false;
 	while (!isValid) {
@@ -96,6 +84,80 @@ void handleAdd(GameCollection& collection)
 		}
 	}
 
+	return rating;
+}
+
+// Helper function to validate the date input
+// This is a basic function that checks for 'dd/mm/yy' format and valid day and month ranges. Does not check for things like 31/02/26
+static bool isValidDate(std::string date)
+{
+	// Check that the length of the date is correct - should be 8
+	if (date.length() != 8) {
+		return false;
+	}
+
+	// Check the date contains '/' at index 2 and 5
+	if (date.at(2) != '/' || date.at(5) != '/') {
+		return false;
+	}
+
+	// Check that the day, month, and year are actually made up of digits
+	// We skip indexes 2 and 5 as these are our '/' characters
+	for (int i = 0; i < 8; i++) {
+		if (i != 2 && i != 5) {
+			if (!std::isdigit(date.at(i))) {
+				return false;
+			}
+		}
+	}
+
+	// Extract the day and month and convert them to ints so we can check their range
+	int day = std::stoi(date.substr(0, 2));
+	int month = std::stoi(date.substr(3, 2));
+
+	if (day <= 0 || day > 31) {
+		return false;
+	}
+	if (month <= 0 || month > 12) {
+		return false;
+	}
+
+	return true;
+}
+
+void handleAdd(GameCollection& collection)
+{
+	std::string name, releaseDate, genre;
+	double rating;
+
+	std::cout << "\nYou have chosen add. Please enter the new game information.\n";
+
+	// Get the game name from the user
+	name = getNameFromUser();
+
+	// Get release date. This can be blank
+	// We must check that the date entered is in a valid format so we loop until the date is either left blank or valid
+	bool validDateInput = false;
+	while (!validDateInput) {
+		std::cout << "Release Date - dd/mm/yy (press enter to leave blank): ";
+		std::getline(std::cin, releaseDate);
+
+		// if input is blank or a valid date, exit the loop
+		if (releaseDate == "" || isValidDate(releaseDate)) {
+			validDateInput = true;
+		}
+		else {
+			std::cout << "Invalid date format. Please enter in the form 'dd/mm/yy'\n";
+		}
+	}
+
+	// Get genre. This can be blank
+	std::cout << "Genre (press enter to leave blank): ";
+	std::getline(std::cin, genre);
+
+	// Get rating
+	rating = getRatingFromUser();
+
 	// Add the validated game information to the collection
 	collection.addGame(name, releaseDate, genre, rating);
 }
@@ -117,17 +179,23 @@ void handleSearch(GameCollection& collection)
 
 void handleUpdate(GameCollection& collection)
 {
-	// Game name search needs to happen here, not in the function like it currently does ===================================================================================
-	std::cout << "\nYou have chosen search. Please enter the name of the game you would like to update.\n";
+	std::cout << "\nYou have chosen update. Please enter the name of the game you would like to update.\n";
 
 	// Get the game name from the user
 	std::string name = getNameFromUser();
 
+	if (!collection.containsGame(name)) {
+		std::cout << "Cannot find \"" << name << "\" in collection";
+		Sleep(3000);
+		return;
+	}
+
 	std::system("cls");
 	std::cout << "Updating \"" << name << "\". Please select the field you would like to update\n";
-	std::cout << "1. Release Date (date)\n"
-			  << "2. Genre (genre)\n"
-			  << "3. Rating (rating)\n";
+	std::cout << "1. Game Name (name)\n"
+			  << "2. Release Date (date)\n"
+			  << "3. Genre (genre)\n"
+			  << "4. Rating (rating)\n";
 
 	std::string command;
 	bool validCommand = false;
@@ -136,11 +204,100 @@ void handleUpdate(GameCollection& collection)
 		std::cout << "Option: ";
 		std::getline(std::cin, command);
 
-		if (command == "date" || command == "1" || command == "genre" || command == "2" || command == "rating" || command == "3") {
+		if (command == "name" || command == "1" ||command == "date" || command == "2" || command == "genre" || command == "3" || command == "rating" || command == "4") {
 			validCommand = true;
 		}
 		else {
-			std::cout << "Invalid option. Please enter one of the three options.\n";
+			std::cout << "Invalid option. Please enter one of the four options.\n";
+		}
+	}
+
+	// Check which command was selected and handle that update
+	// User is allowed to enter empty details except for name which must always have a value
+	std::system("cls");
+
+	if (command == "name" || command == "1") {
+		std::cout << "Updating name for \"" << name << "\"\n";
+		std::cout << "Please enter the new game name\n";
+		std::string newName = getNameFromUser();
+
+		// Update the relevant Game object
+		if (collection.updateGame(name, GameField::name, newName)) {
+			std::cout << "Successfully updated name from \"" << name << "\" to \"" << newName << "\"\n";
+			Sleep(3000);
+			return;
+		}
+	}
+	else if (command == "date" || command == "2") {
+		std::string newDate;
+		std::cout << "Updating release date for \"" << name << "\"\n";
+
+		// Get new release date. This can be blank
+		// We must check that the date entered is in a valid format so we loop until the date is either left blank or valid
+		bool validDateInput = false;
+		while (!validDateInput) {
+			std::cout << "New Release Date - dd/mm/yy (press enter to leave blank): ";
+			std::getline(std::cin, newDate);
+
+			// if input is blank or a valid date, exit the loop
+			if (newDate == "" || isValidDate(newDate)) {
+				validDateInput = true;
+			}
+			else {
+				std::cout << "Invalid date format. Please enter in the form 'dd/mm/yy'\n";
+			}
+		}
+
+		// Update the relevant Game object
+		if (collection.updateGame(name, GameField::releaseDate, newDate)) {
+			if (newDate == "") {
+				std::cout << "Succesfully removed release date for \"" << name << "\"\n";
+			}
+			else {
+				std::cout << "Successfully updated release date to " << newDate << " for \"" << name << "\"\n";
+			}
+			Sleep(3000);
+			return;
+		}
+	}
+	else if (command == "genre" || command == "3") {
+		std::string newGenre;
+		std::cout << "Updating genre for \"" << name << "\"\n";
+
+		// Get the new genre - this can be left blank
+		std::cout << "New Genre (press enter to leave blank): ";
+		std::getline(std::cin, newGenre);
+
+		// Update the relevant Game object
+		if (collection.updateGame(name, GameField::genre, newGenre)) {
+			if (newGenre == "") {
+				std::cout << "Successfully removed genre for \"" << name << "\"\n";
+			}
+			else {
+				std::cout << "Successfully updated genre to " << newGenre << " for \"" << name << "\"\n";
+			}
+			Sleep(3000);
+			return;
+		}
+	}
+	else if (command == "rating" || command == "4") {
+		double newRating;
+		std::cout << "Updating rating for \"" << name << "\"\n";
+		std::cout << "Please enter the new rating\n";
+
+		// Get the new rating
+		newRating = getRatingFromUser();
+
+		// Update the relevant game object
+		if (collection.updateGame(name, GameField::rating, newRating)) {
+			if (newRating == -1.0) {
+				std::cout << "Successfully removed rating for \"" << name << "\"\n";
+			}
+			else {
+				std::cout << "Successfully updated rating to " << newRating << " for \"" << name << "\"\n";
+			}
+			Sleep(3000);
+			return;
 		}
 	}
 }
