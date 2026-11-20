@@ -63,7 +63,7 @@ int main()
 			handleRemove(collection);
 		}
 		else if (command == "save" || command == "5") {
-			handleSave(collection, LAPTOP);
+			handleSave(collection, PC);
 		}
 		else if (command == "quit" || command == "6") {
 			continue;
