@@ -4,6 +4,7 @@
 #include <Windows.h>
 #include <cstdlib>
 #include <cctype>
+#include <ctime>
 #include "CommandHandlers.h"
 
 // Helper function to get the game name from the user
@@ -88,11 +89,11 @@ static double getRatingFromUser()
 }
 
 // Helper function to validate the date input
-// This is a basic function that checks for 'dd/mm/yy' format and valid day and month ranges. Does not check for things like 31/02/26
+// This is a basic function that checks for 'dd/mm/yyyy' format and valid day and month ranges. Does not check for things like 31/02/26
 static bool isValidDate(std::string date)
 {
 	// Check that the length of the date is correct - should be 8
-	if (date.length() != 8) {
+	if (date.length() != 10) {
 		return false;
 	}
 
@@ -114,11 +115,37 @@ static bool isValidDate(std::string date)
 	// Extract the day and month and convert them to ints so we can check their range
 	int day = std::stoi(date.substr(0, 2));
 	int month = std::stoi(date.substr(3, 2));
+	int year = std::stoi(date.substr(6, 4));
 
 	if (day <= 0 || day > 31) {
 		return false;
 	}
 	if (month <= 0 || month > 12) {
+		return false;
+	}
+
+	// Check that the date is within the correct range for the relavant month
+	// Don't need to check for days in months with 31 days as we already check that the day is less than or eqaul to 31 
+	// February
+	if (month == 2) {
+		if (day > 29) {
+			return false;
+		}
+	}
+	// April, June, September, November
+	else if (month == 4 || month == 6 || month == 9 || month == 11) {
+		if (day > 30) {
+			return false;
+		}
+	}
+
+	// Check that the year is in the past
+	std::time_t now = std::time(nullptr);
+	std::tm local{};
+	localtime_s(&local, &now);
+	int currentYear = local.tm_year + 1900;
+
+	if (year > currentYear) {
 		return false;
 	}
 
@@ -139,7 +166,7 @@ void handleAdd(GameCollection& collection)
 	// We must check that the date entered is in a valid format so we loop until the date is either left blank or valid
 	bool validDateInput = false;
 	while (!validDateInput) {
-		std::cout << "Release Date - dd/mm/yy (press enter to leave blank): ";
+		std::cout << "Release Date - dd/mm/yyyy (press enter to leave blank): ";
 		std::getline(std::cin, releaseDate);
 
 		// if input is blank or a valid date, exit the loop
@@ -147,7 +174,7 @@ void handleAdd(GameCollection& collection)
 			validDateInput = true;
 		}
 		else {
-			std::cout << "Invalid date format. Please enter in the form 'dd/mm/yy'\n";
+			std::cout << "Invalid date format. Please enter in the form 'dd/mm/yyyy'\n";
 		}
 	}
 
@@ -236,7 +263,7 @@ void handleUpdate(GameCollection& collection)
 		// We must check that the date entered is in a valid format so we loop until the date is either left blank or valid
 		bool validDateInput = false;
 		while (!validDateInput) {
-			std::cout << "New Release Date - dd/mm/yy (press enter to leave blank): ";
+			std::cout << "New Release Date - dd/mm/yyyy (press enter to leave blank): ";
 			std::getline(std::cin, newDate);
 
 			// if input is blank or a valid date, exit the loop
@@ -244,7 +271,7 @@ void handleUpdate(GameCollection& collection)
 				validDateInput = true;
 			}
 			else {
-				std::cout << "Invalid date format. Please enter in the form 'dd/mm/yy'\n";
+				std::cout << "Invalid date. Please enter in the form 'dd/mm/yyyy'\n";
 			}
 		}
 
