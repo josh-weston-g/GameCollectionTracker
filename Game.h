@@ -1,10 +1,13 @@
 #pragma once
 #include <string>
 
+/////////////////////////////////////////////////////////////
+// This file shows examples of encapsulation and abstraction
+/////////////////////////////////////////////////////////////
+
 // Main Game class header file
 // This outlines the shape of the Game class
 // This represents what a standard game object looks like
-
 class Game {
 public:
 	Game(std::string name, std::string releaseDate, std::string genre, double rating);

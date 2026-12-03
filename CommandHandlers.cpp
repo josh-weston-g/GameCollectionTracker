@@ -37,10 +37,11 @@ static double getRatingFromUser()
 	// User enters a rating and we store it as a string. We attempt to convert it to a double. If this fails then it was an ivalid input
 	// It this succeeds, then we check the range of the input
 	double rating = -1.0;
-	bool isValid = false;
-	bool isValidNote = false;
+	bool isValid = false;      // Condition for checking that the input was valid, runs the while loop
+	bool isValidNote = true;  // Condition for checking that the input was valid, used to print "Invalid Input" if the user continues to enter invalid rating
+
 	while (!isValid) {
-		if (isValidNote) {
+		if (!isValidNote) {
 			std::cout << "Invalid input, please make sure you enter a number between 0.0 - 10.0\n";
 		}
 		std::cout << "Rating - between 0.0 - 10.0 (press enter to leave blank): ";
@@ -50,38 +51,42 @@ static double getRatingFromUser()
 		// Remove any trailing whitespaces as std::stod will pick these up and our input validation logic will treat this as invalid
 		ratingCheck.erase(ratingCheck.find_last_not_of(" \t\n\r") + 1);
 
+		// Allow blank ratings
 		if (ratingCheck == "") {
 			isValid = true;
 			continue;
 		}
 
+		// Attempt to convert the rating from a string to a double
+		// If this fails then we know it was an invalid input
 		double tempRating;
 		std::size_t inputCharacters; // Used to check the length on the input string because std::stod can turn something like "8.5abc" into a double
 		try {
 			tempRating = std::stod(ratingCheck, &inputCharacters);
 		}
 		catch (const std::invalid_argument& e) {
-			isValidNote = true;
+			isValidNote = false;
 			continue;
 		}
 		catch (const std::out_of_range& e) {
-			isValidNote = true;
+			isValidNote = false;
 			continue;
 		}
 
 		// Check that the correct amount of characters were actually entered compared to what was converted
 		// This checks for things such as "8.5abc" -> 8.5
 		if (inputCharacters != ratingCheck.length()) {
-			isValidNote = true;
+			isValidNote = false;
 			continue;
 		}
 
+		// Check the range of the rating
 		if (tempRating >= 0.0 && tempRating <= 10.0) {
 			rating = tempRating;
 			isValid = true;
 		}
 		else {
-			isValidNote = true;
+			isValidNote = false;
 		}
 	}
 
@@ -89,7 +94,8 @@ static double getRatingFromUser()
 }
 
 // Helper function to validate the date input
-// This is a basic function that checks for 'dd/mm/yyyy' format and valid day and month ranges. Does not check for things like 31/02/26
+// This is a basic function that checks for 'dd/mm/yyyy' format and valid day and month ranges
+// as well as the number of days are correct relavent to the month and that the year is not in the future
 static bool isValidDate(std::string date)
 {
 	// Check that the length of the date is correct - should be 8
@@ -104,7 +110,7 @@ static bool isValidDate(std::string date)
 
 	// Check that the day, month, and year are actually made up of digits
 	// We skip indexes 2 and 5 as these are our '/' characters
-	for (int i = 0; i < 8; i++) {
+	for (int i = 0; i < 10; i++) {
 		if (i != 2 && i != 5) {
 			if (!std::isdigit(date.at(i))) {
 				return false;
@@ -112,11 +118,12 @@ static bool isValidDate(std::string date)
 		}
 	}
 
-	// Extract the day and month and convert them to ints so we can check their range
+	// Extract the day, month, and year and convert them to ints so we can check their range
 	int day = std::stoi(date.substr(0, 2));
 	int month = std::stoi(date.substr(3, 2));
 	int year = std::stoi(date.substr(6, 4));
 
+	// Check the ranges of the days and months
 	if (day <= 0 || day > 31) {
 		return false;
 	}
@@ -152,6 +159,7 @@ static bool isValidDate(std::string date)
 	return true;
 }
 
+// Add a game to the collection
 void handleAdd(GameCollection& collection)
 {
 	std::string name, releaseDate, genre;
@@ -182,13 +190,14 @@ void handleAdd(GameCollection& collection)
 	std::cout << "Genre (press enter to leave blank): ";
 	std::getline(std::cin, genre);
 
-	// Get rating
+	// Get rating - we check to make sure the entered rating is valid using getRatingFromUser()
 	rating = getRatingFromUser();
 
 	// Add the validated game information to the collection
 	collection.addGame(name, releaseDate, genre, rating);
 }
 
+// Search for a game
 void handleSearch(GameCollection& collection)
 {
 	std::cout << "\nYou have chosen search. Please enter the name of the game you would like to search for.\n";
@@ -204,6 +213,7 @@ void handleSearch(GameCollection& collection)
 	std::cin.get();
 }
 
+// Handle updating a game
 void handleUpdate(GameCollection& collection)
 {
 	std::cout << "\nYou have chosen update. Please enter the name of the game you would like to update.\n";
@@ -220,6 +230,7 @@ void handleUpdate(GameCollection& collection)
 		isFound = false;
 	}
 
+	// Display option menu for updating a game
 	std::system("cls");
 	std::cout << "Updating \"" << name << "\". Please select the field you would like to update\n";
 	std::cout << "1. Game Name (name)\n"
@@ -228,6 +239,7 @@ void handleUpdate(GameCollection& collection)
 			  << "4. Rating (rating)\n"
 			  << "5. Return (exit)\n";
 
+	// Get the chosen option from the user and ensure its valid
 	std::string command;
 	bool validCommand = false;
 	// Use a while loop to keep asking the user for a command until they enter a valid one
@@ -247,6 +259,7 @@ void handleUpdate(GameCollection& collection)
 	// User is allowed to enter empty details except for name which must always have a value
 	std::system("cls");
 
+	// Update name field
 	if (command == "name" || command == "1") {
 		std::cout << "Updating name for \"" << name << "\"\n";
 		std::cout << "Please enter the new game name\n";
@@ -259,6 +272,7 @@ void handleUpdate(GameCollection& collection)
 			return;
 		}
 	}
+	// Update release date field
 	else if (command == "date" || command == "2") {
 		std::string newDate;
 		std::cout << "Updating release date for \"" << name << "\"\n";
@@ -291,6 +305,7 @@ void handleUpdate(GameCollection& collection)
 			return;
 		}
 	}
+	// Update genre field
 	else if (command == "genre" || command == "3") {
 		std::string newGenre;
 		std::cout << "Updating genre for \"" << name << "\"\n";
@@ -311,6 +326,7 @@ void handleUpdate(GameCollection& collection)
 			return;
 		}
 	}
+	// Update rating field
 	else if (command == "rating" || command == "4") {
 		double newRating;
 		std::cout << "Updating rating for \"" << name << "\"\n";
@@ -331,11 +347,13 @@ void handleUpdate(GameCollection& collection)
 			return;
 		}
 	}
+	// Exit the update section if user enters "exit"
 	else if (command == "exit" || command == "5") {
 		return;
 	}
 }
 
+// Remove a game from the collection
 void handleRemove(GameCollection& collection)
 {
 	std::cout << "\nYou have chosen remove. Please enter the name of the game you would like to remove.\n";
@@ -343,6 +361,7 @@ void handleRemove(GameCollection& collection)
 	// Get the game name from the user
 	std::string name = getNameFromUser();
 
+	// Check that we are able to find the game entered, tell the user if we can't and return to default section
 	if (collection.removeGame(name)) {
 		std::cout << "Successfully removed \"" << name << "\" from the collection\n";
 	}
@@ -353,9 +372,12 @@ void handleRemove(GameCollection& collection)
 	Sleep(3000);
 }
 
+// Save the collection - takes the filepath for the CSV to save to as a parameter
 void handleSave(GameCollection& collection, std::string filepath) 
 {
 	std::cout << "\nSaving game collection...\n";
+	
+	// Check that we successfully saved the collection
 	if (collection.saveCollection(filepath)) {
 		std::cout << "Game collection saved successfully";
 	}

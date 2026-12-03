@@ -3,6 +3,10 @@
 #include <string>
 #include "Game.h"
 
+////////////////////////////////////////////
+// This file shows examples of abstraction
+////////////////////////////////////////////
+
 // enum class for the different game fields that can be updated. This helps with type safety when the user updates a game
 enum class GameField {
 	name,
@@ -16,8 +20,9 @@ enum class GameField {
 // This class is the main interaction point of the application
 // All data flows through this class, all user interaction happens outside the class
 // This class contains all currently loaded games using a vector containing Game objects
+// The vector is an example of scalability
 // When the application first runs, an instance is made of this class, and then all game details are loaded
-// from the CSV file and Game objects are created
+// from the CSV file and Game objects are created from each line the CSV file
 
 class GameCollection {
 public:

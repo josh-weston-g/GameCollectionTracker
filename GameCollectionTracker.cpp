@@ -6,6 +6,7 @@
 #include "GameCollection.h"
 #include "CommandHandlers.h"
 
+// Filepaths for CSV location on different machines - used during development
 const std::string PC = "C:/Users/Josh/Documents/code/GameCollectionTracker/data/games.csv";
 const std::string LAPTOP = "C:/Users/joshw/source/repos/josh-weston-g/GameCollectionTracker/data/games.csv";
 
@@ -42,6 +43,8 @@ int main()
 	// MAIN APP LOOP
 	std::string command;
 	
+	// Get the command from the user
+	// This loops until the user decides to exit the application
 	while (command != "quit" && command != "6") {
 		printInterface(collection);
 
@@ -70,6 +73,7 @@ int main()
 		}
 		else {
 			std::cout << "Unknown command. Please enter one of the six listed commands.";
+			// Sleep so the user has time to read the warning message
 			Sleep(3000);
 		}
 	}
