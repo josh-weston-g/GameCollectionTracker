@@ -265,7 +265,7 @@ void handleUpdate(GameCollection& collection)
 		std::cout << "Please enter the new game name\n";
 		std::string newName = getNameFromUser();
 
-		// Update the relevant Game object
+		// Update the relevent Game object
 		if (collection.updateGame(name, GameField::name, newName)) {
 			std::cout << "Successfully updated name from \"" << name << "\" to \"" << newName << "\"\n";
 			Sleep(3000);
@@ -293,7 +293,7 @@ void handleUpdate(GameCollection& collection)
 			}
 		}
 
-		// Update the relevant Game object
+		// Update the relevent Game object
 		if (collection.updateGame(name, GameField::releaseDate, newDate)) {
 			if (newDate == "") {
 				std::cout << "Succesfully removed release date for \"" << name << "\"\n";
@@ -314,7 +314,7 @@ void handleUpdate(GameCollection& collection)
 		std::cout << "New Genre (press enter to leave blank): ";
 		std::getline(std::cin, newGenre);
 
-		// Update the relevant Game object
+		// Update the relevent Game object
 		if (collection.updateGame(name, GameField::genre, newGenre)) {
 			if (newGenre == "") {
 				std::cout << "Successfully removed genre for \"" << name << "\"\n";
@@ -335,7 +335,7 @@ void handleUpdate(GameCollection& collection)
 		// Get the new rating
 		newRating = getRatingFromUser();
 
-		// Update the relevant game object
+		// Update the relevent game object
 		if (collection.updateGame(name, GameField::rating, newRating)) {
 			if (newRating == -1.0) {
 				std::cout << "Successfully removed rating for \"" << name << "\"\n";
