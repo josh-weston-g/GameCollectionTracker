@@ -208,13 +208,16 @@ void handleUpdate(GameCollection& collection)
 {
 	std::cout << "\nYou have chosen update. Please enter the name of the game you would like to update.\n";
 
-	// Get the game name from the user
-	std::string name = getNameFromUser();
-
-	if (!collection.containsGame(name)) {
-		std::cout << "Cannot find \"" << name << "\" in collection";
-		Sleep(3000);
-		return;
+	std::string name;
+	
+	// Make sure the game can be found
+	bool isFound = true;
+	while (!collection.containsGame(name)) {
+		if (!isFound) {
+			std::cout << "Can't find \"" << name << "\" in collection. Please try again.\n";
+		}
+		name = getNameFromUser();
+		isFound = false;
 	}
 
 	std::system("cls");
@@ -222,7 +225,8 @@ void handleUpdate(GameCollection& collection)
 	std::cout << "1. Game Name (name)\n"
 			  << "2. Release Date (date)\n"
 			  << "3. Genre (genre)\n"
-			  << "4. Rating (rating)\n";
+			  << "4. Rating (rating)\n"
+			  << "5. Return (exit)\n";
 
 	std::string command;
 	bool validCommand = false;
@@ -231,7 +235,7 @@ void handleUpdate(GameCollection& collection)
 		std::cout << "Option: ";
 		std::getline(std::cin, command);
 
-		if (command == "name" || command == "1" ||command == "date" || command == "2" || command == "genre" || command == "3" || command == "rating" || command == "4") {
+		if (command == "name" || command == "1" ||command == "date" || command == "2" || command == "genre" || command == "3" || command == "rating" || command == "4" || command == "exit" || command == "5") {
 			validCommand = true;
 		}
 		else {
@@ -326,6 +330,9 @@ void handleUpdate(GameCollection& collection)
 			Sleep(3000);
 			return;
 		}
+	}
+	else if (command == "exit" || command == "5") {
+		return;
 	}
 }
 
