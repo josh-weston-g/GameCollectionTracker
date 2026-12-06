@@ -2,13 +2,13 @@
 #include <string>
 #include <cstdlib>
 #include <Windows.h>
+#include <filesystem>
 #include "Game.h"
 #include "GameCollection.h"
 #include "CommandHandlers.h"
 
-// Filepaths for CSV location on different machines - used during development
-const std::string PC = "C:/Users/Josh/Documents/code/GameCollectionTracker/data/games.csv";
-const std::string LAPTOP = "C:/Users/joshw/source/repos/josh-weston-g/GameCollectionTracker/data/games.csv";
+// Relative filepaths for CSV location
+const std::string GAME_FILE = "data/games.csv";
 
 // Function to show the standard interface the user interacts with
 // This will show the user the current list of games, and show them the standard list of command options
@@ -35,7 +35,7 @@ int main()
 	// Initialise GameCollection and attempt to load existing records - exit application if failed to load game collection.
 	// A missing collection does not count as a failure
 	GameCollection collection;
-	if (!collection.loadCollection(LAPTOP)) {
+	if (!collection.loadCollection(GAME_FILE)) {
 		std::cout << "Unable to load existing game collection. Please try again";
 		return 1;
 	}
@@ -66,7 +66,7 @@ int main()
 			handleRemove(collection);
 		}
 		else if (command == "save" || command == "5") {
-			handleSave(collection, LAPTOP);
+			handleSave(collection, GAME_FILE);
 		}
 		else if (command == "quit" || command == "6") {
 			continue;
@@ -79,7 +79,7 @@ int main()
 	}
 
 	// Save the collection on application exit
-	collection.saveCollection(LAPTOP);
+	collection.saveCollection(GAME_FILE);
 
 	return 0;
 }
